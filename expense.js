@@ -82,9 +82,12 @@ btn.addEventListener("click", (e) => {
     }
     // positive and negative
     const expInc = typeOfTxn.value;
+    if (!expInc) {
+        return alert("select type of transaction");
+    }
     //category
     const category = document.querySelector(".category");
-    if (category.value === "") {
+    if (!category.value) {
         return alert("select category")
     }
     console.log('categ while adding')
