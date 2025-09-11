@@ -86,7 +86,7 @@ form.addEventListener("submit", (e) => {
         return alert("select type of transaction");
     }
     //category
-    console.log('categ while adding')
+    console.log('now no category')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now() }
     allTxns.push(txn)
     //save to local storage
