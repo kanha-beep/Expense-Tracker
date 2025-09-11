@@ -186,4 +186,32 @@ function createReport() {
         table.append(row);
     }
 }
+//convert data to csv //return array of keys and values
+function convertToCSV(data) {
+    //get keys of data and return array //first individual object
+    const headers = Object.keys(data[0]).join(",");
+    //go to each obj //get values and return array //join each value as with ""
+    const rows = data.map(obj => Object.values(obj).map(value => `"${value}"`).join(","));
+    //combine both array key + value
+    return [headers, ...rows].join("\n");
+}
+//compile pdf
+function downloadCSV(data, filename = "transactions.csv") {
+    //get array of keys and values
+    const csv = convertToCSV(data);
+    //Creates a file-like object in memory containing the CSV data.
+    //new instance of blob //1st = array //2nd = type is csv file
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+//export button
+const exportBtn = document.getElementById("exportBtn")
+exportBtn.addEventListener("click", function () {
+    downloadCSV(allTxns);
+})
 

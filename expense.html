@@ -38,7 +38,7 @@
             <option value="vegetable">Vegetables</option>
             <option value="drink">Drinks</option></select
           ><br /><br />
-          <input type="date" class="date" name="date"/><br /><br />
+          <input type="date" class="date" name="date" /><br /><br />
           <div class="buttons">
             <select name="type" value="type" class="type">
               <option value="" disabled selected>Select type</option>
@@ -66,7 +66,10 @@
         </div>
       </div>
       <div class="tracker">
-        <div class="tracker-head"><h1>Monthly Tracker</h1></div>
+        <div class="tracker-head">
+          <h1>Monthly Tracker</h1>
+          <button id="exportBtn">Export CSV</button>
+        </div>
         <div class="table">
           <table border="border">
             <thead>
