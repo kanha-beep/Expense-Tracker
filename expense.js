@@ -144,7 +144,7 @@ category.addEventListener("change", () => {
     const txnHistory = document.querySelector(".txnHistory");
     txnHistory.innerHTML = "";
     //render all tasks
-    filteredTxns.map((t) => renderTxn(t))
+    filteredTxns.forEach((t) => renderTxn(t))
     console.log("tasks rendered")
 })
 
