@@ -92,7 +92,8 @@ form.addEventListener("submit", (e) => {
     }
     // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
-    allTxns.push(txn)
+    let allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
+    allTxns.push(txn);
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
     // console.log("all txns", allTxns);
@@ -135,7 +136,7 @@ sort.addEventListener("change", () => {
 const category = document.querySelector(".category");
 category.addEventListener("change", () => {
     //get all tasks and save in all txns
-    allTxns = JSON.parse(localStorage.getItem("transactions"))
+    allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     //filter category
     console.log("task before category", allTxns)
     const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
