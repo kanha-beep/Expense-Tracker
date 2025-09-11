@@ -1,0 +1,106 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+/* main div */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: yellow;
+  min-height: 100vh;
+  height: 100%;
+}
+/* main heading div*/
+.main-head {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0rem;
+}
+/* actual head */
+.head {
+  width: 20rem;
+  background-color: aqua;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0rem;
+  border-radius: 15px;
+}
+/* balance display */
+.balanceDisplay {
+  background-color: pink;
+  padding: 1rem;
+  border-radius: 15px;
+}
+/* input values */
+.inp {
+  padding: 0.5rem;
+  border-radius: 15px;
+  margin: 0.5rem 0rem;
+}
+/* type dropdown */
+.type {
+  padding: 0.5rem;
+  border-radius: 15px;
+  margin-right: 0.5rem;
+}
+/* add txn button */
+.addTxn {
+  padding: 0.5rem;
+  border-radius: 15px;
+  background-color: antiquewhite;
+}
+/* history title */
+.historyTitle {
+  background-color: blue;
+  color: white;
+  padding: 0.5rem;
+  text-align: center;
+  margin: 0.5rem;
+  border-radius: 5px 5px 0 0;
+}
+/* all txns ul*/
+.txnHistory {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+/* actual txns */
+.txnHistory li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background-color: pink;
+  border-radius: 5px;
+}
+/* green background of txn for income */
+.txnHistory li.income {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background-color: lightgreen;
+  border-radius: 5px;
+}
+/* green background of txn for expense */
+.txnHistory li.expense {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background-color: rgb(251, 8, 8);
+  border-radius: 5px;
+}
+.delBtn {
+  margin-left: 1rem;
+  background-color: yellow;
+  border-radius: 15px;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+}

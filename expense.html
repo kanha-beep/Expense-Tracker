@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./expense.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="main-head">
+        <h1 class="head">Expense Tracker</h1>
+      </div>
+      <!-- balance display -->
+      <div>
+        <p></p>
+        <p class="balanceDisplay">Balance Display</p>
+      </div>
+      <!-- input new txn -->
+      <form>
+        <input
+          type="text"
+          placeholder="name"
+          class="inp"
+          id="txnName"
+        /><br /><br />
+        <input
+          type="text"
+          placeholder="enter amount"
+          class="inp"
+          id="txnAmt"
+        /><br /><br />
+        <div class="buttons">
+          <select name="type" value="type" class="type">
+            <option>Select type</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option></select
+          ><br /><br />
+          <button type="submit" name="add" class="addTxn">Add txn</button>
+        </div>
+      </form>
+      <!-- transaction history -->
+      <div class="txnHistoryContainer">
+        <h3 class="historyTitle">History</h3>
+        <ul class="txnHistory"></ul>
+      </div>
+    </div>
+    <script src="expense.js" />
+  </body>
+</html>
