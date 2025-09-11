@@ -2,7 +2,7 @@ let balanceDisplay = document.querySelector(".balanceDisplay");
 const txnName = document.querySelector("#txnName");
 const txnAmt = document.querySelector("#txnAmt");
 const typeOfTxn = document.querySelector(".type")
-const btn = document.querySelector(".addTxn");
+const form = document.querySelector("form");
 // let delBtn = document.querySelector(".btn")
 let totalIncome = 0;
 let totalExpense = 0;
@@ -65,7 +65,7 @@ function renderTxn(txn) {
     })
 }
 // add new txn
-btn.addEventListener("click", (e) => {
+form.addEventListener("submit", (e) => {
     e.preventDefault();
     // name
     const nameOfProduct = txnName.value;
