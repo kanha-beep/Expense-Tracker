@@ -73,31 +73,29 @@ form.addEventListener("submit", (e) => {
     const nameOfProduct = txnName.value;
     let priceOfProduct = Number(txnAmt.value);
     if (priceOfProduct < 0) {
-        // return alert("Price can't be negative or 0")
+        return alert("Price can't be negative or 0")
     }
     //error
-    if (nameOfProduct === "") {
-        // return alert("enter valid name of product")
+    if (!nameOfProduct) {
+        return alert("enter valid name of product")
     }
     if (isNaN(priceOfProduct)) {
-        // return alert("enter valid number")
+        return alert("enter valid number")
     }
     // positive and negative
     const expInc = typeOfTxn.value;
     if (!expInc) {
-        // return alert("select type of transaction");
+        return alert("select type of transaction");
     }
     //category
     const category = document.querySelector(".category");
     if (!category.value) {
-        // return alert("select category")
+        return alert("select category")
     }
-    // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
     allTxns.push(txn);
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
-    // console.log("all txns", allTxns);
     renderTxn(txn)
     createReport()
     updateBalance();
@@ -139,15 +137,12 @@ category.addEventListener("change", () => {
     //get all tasks and save in all txns
     allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     //filter category
-    // console.log("task before category", allTxns)
     const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
-    // console.log("task according to category", filteredTxns)
     //clear history
     const txnHistory = document.querySelector(".txnHistory");
     txnHistory.innerHTML = "";
     //render all tasks
     filteredTxns.forEach((t) => renderTxn(t))
-    // console.log("tasks rendered")
 })
 //create monthly Data
 const monthlyData = {};
