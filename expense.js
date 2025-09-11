@@ -82,10 +82,17 @@ btn.addEventListener("click", (e) => {
     }
     // positive and negative
     const expInc = typeOfTxn.value;
-    const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now() }
+    //category
+    const category = document.querySelector(".category");
+    if (category.value === "") {
+        return alert("select category")
+    }
+    console.log('categ while adding')
+    const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
     allTxns.push(txn)
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
+    console.log("all txns", allTxns)
     renderTxn(txn)
     updateBalance();
     //clear inputs
@@ -99,3 +106,39 @@ function updateBalance() {
     // actualRemainingAmt < 0 ?
     balanceDisplay.innerText = `Balance Display: ${actualRemainingAmt}`;
 }
+//sort by
+const sort = document.querySelector(".sort");
+sort.addEventListener("change", () => {
+    const txnAll = localStorage.getItem("transactions");
+    allTxns = JSON.parse(txnAll);
+    // console.log(allTxns)
+    //oldest - first to last
+    if (sort.value === "time") {
+        console.log("sort based on time");
+        allTxns = allTxns.sort((a, b) => a.txnId - b.txnId);
+        //latest
+    } else if (sort.value === "timeR") {
+        console.log("sort based on time");
+        allTxns = allTxns.sort((a, b) => b.txnId - a.txnId);
+    }
+    console.log("sorted", allTxns)
+    const txnHistory = document.querySelector(".txnHistory");
+    txnHistory.innerHTML = "";
+    // Re-render all transactions in new order
+    allTxns.forEach(txn => renderTxn(txn));
+})
+//sort by category
+const category = document.querySelector(".category");
+category.addEventListener("change", () => {
+    //get all tasks and save in all txns
+    allTxns = JSON.parse(localStorage.getItem("transactions"))
+    //filter category
+    const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
+    //clear history
+    const txnHistory = document.querySelector(".txnHistory");
+    txnHistory.innerHTML = "";
+    //render all tasks
+    filteredTxns.map((t) => renderTxn(t))
+})
+
+

@@ -104,3 +104,14 @@
     display: flex;
     justify-content: center;
 }
+.sort {
+  background-color: aqua;
+  border-radius: 15px;
+  padding: 0.2rem;
+}
+.sort-text {
+  margin-right: 0.5rem;
+}
+button {
+   cursor: pointer;
+}
