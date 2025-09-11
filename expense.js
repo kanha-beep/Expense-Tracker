@@ -90,12 +90,12 @@ form.addEventListener("submit", (e) => {
     if (!category.value) {
         return alert("select category")
     }
-    console.log('categ while adding')
+    // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
     allTxns.push(txn)
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
-    console.log("all txns", allTxns);
+    // console.log("all txns", allTxns);
     alert(`Category of ${nameOfProduct} is ${category.value}`)
     renderTxn(txn)
     updateBalance();
@@ -132,17 +132,20 @@ sort.addEventListener("change", () => {
     allTxns.forEach(txn => renderTxn(txn));
 })
 //sort by category
-// const category = document.querySelector(".category");
-// category.addEventListener("change", () => {
-//     //get all tasks and save in all txns
-//     allTxns = JSON.parse(localStorage.getItem("transactions"))
-//     //filter category
-//     const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
-//     //clear history
-//     const txnHistory = document.querySelector(".txnHistory");
-//     txnHistory.innerHTML = "";
-//     //render all tasks
-//     filteredTxns.map((t) => renderTxn(t))
-// })
+const category = document.querySelector(".category");
+category.addEventListener("change", () => {
+    //get all tasks and save in all txns
+    allTxns = JSON.parse(localStorage.getItem("transactions"))
+    //filter category
+    console.log("task before category", allTxns)
+    const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
+    console.log("task according to category", filteredTxns)
+    //clear history
+    const txnHistory = document.querySelector(".txnHistory");
+    txnHistory.innerHTML = "";
+    //render all tasks
+    filteredTxns.map((t) => renderTxn(t))
+    console.log("tasks rendered")
+})
 
 
