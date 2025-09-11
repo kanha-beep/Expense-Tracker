@@ -6,7 +6,7 @@ const form = document.querySelector("form");
 // let delBtn = document.querySelector(".btn")
 let totalIncome = 0;
 let totalExpense = 0;
-let allTxns = [];
+let allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
 //get data from local storage
 window.addEventListener("DOMContentLoaded", () => {
     const savedTxns = JSON.parse(localStorage.getItem("transactions")) || [];
@@ -92,7 +92,6 @@ form.addEventListener("submit", (e) => {
     }
     // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
-    allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     allTxns.push(txn);
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
