@@ -92,7 +92,7 @@ form.addEventListener("submit", (e) => {
     }
     // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
-    let allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
+    allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     allTxns.push(txn);
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
