@@ -86,12 +86,17 @@ form.addEventListener("submit", (e) => {
         return alert("select type of transaction");
     }
     //category
-    console.log('now no category')
-    const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now() }
+    const category = document.querySelector(".category");
+    if (!category.value) {
+        return alert("select category")
+    }
+    console.log('categ while adding')
+    const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
     allTxns.push(txn)
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
-    console.log("all txns", allTxns)
+    console.log("all txns", allTxns);
+    alert(`Category of ${nameOfProduct} is ${category.value}`)
     renderTxn(txn)
     updateBalance();
     //clear inputs
