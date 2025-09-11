@@ -20,7 +20,7 @@ function renderTxn(txn) {
     const txnHistory = document.querySelector(".txnHistory");
     const txn1 = document.createElement("li");
     let sign = txn.type === "income" ? "+" : "-"
-    txn1.innerHTML = `<span>Name: ${txn.name}, ${sign} Rs: ${txn.amount}</span>`;
+    txn1.innerHTML = `<span>Name: <b>${txn.name}</b> ${sign} Rs: <b>${txn.amount}</b></span>`;
     // delete button
     const delBtn = document.createElement("button");
     delBtn.innerText = "Delete Txn";
@@ -71,7 +71,14 @@ btn.addEventListener("click", (e) => {
     const nameOfProduct = txnName.value;
     let priceOfProduct = Number(txnAmt.value);
     if (priceOfProduct < 0) {
-        priceOfProduct = 1;
+        return alert("Price can't be negative or 0")
+    }
+    //error
+    if (nameOfProduct === "") {
+        return alert("enter valid name of product")
+    }
+    if (isNaN(priceOfProduct)) {
+        return alert("enter valid number")
     }
     // positive and negative
     const expInc = typeOfTxn.value;
