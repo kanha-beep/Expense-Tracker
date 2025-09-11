@@ -12,6 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const savedTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     allTxns = savedTxns;
     allTxns.forEach((txn) => renderTxn(txn));
+    createReport()
     updateBalance();
 });
 //render txn
@@ -61,6 +62,7 @@ function renderTxn(txn) {
             //remove classlist expense
             txn1.classList.remove("expense")
         }
+        createReport()
         updateBalance();
     })
 }
@@ -71,24 +73,24 @@ form.addEventListener("submit", (e) => {
     const nameOfProduct = txnName.value;
     let priceOfProduct = Number(txnAmt.value);
     if (priceOfProduct < 0) {
-        return alert("Price can't be negative or 0")
+        // return alert("Price can't be negative or 0")
     }
     //error
     if (nameOfProduct === "") {
-        return alert("enter valid name of product")
+        // return alert("enter valid name of product")
     }
     if (isNaN(priceOfProduct)) {
-        return alert("enter valid number")
+        // return alert("enter valid number")
     }
     // positive and negative
     const expInc = typeOfTxn.value;
     if (!expInc) {
-        return alert("select type of transaction");
+        // return alert("select type of transaction");
     }
     //category
     const category = document.querySelector(".category");
     if (!category.value) {
-        return alert("select category")
+        // return alert("select category")
     }
     // console.log('categ while adding')
     const txn = { name: nameOfProduct, amount: priceOfProduct, type: expInc, txnId: Date.now(), category: category.value }
@@ -96,8 +98,8 @@ form.addEventListener("submit", (e) => {
     //save to local storage
     localStorage.setItem("transactions", JSON.stringify(allTxns));
     // console.log("all txns", allTxns);
-    alert(`Category of ${nameOfProduct} is ${category.value}`)
     renderTxn(txn)
+    createReport()
     updateBalance();
     //clear inputs
     txnName.value = "";
@@ -125,7 +127,7 @@ sort.addEventListener("change", () => {
         console.log("sort based on time");
         allTxns = allTxns.sort((a, b) => b.txnId - a.txnId);
     }
-    console.log("sorted", allTxns)
+    // console.log("sorted", allTxns)
     const txnHistory = document.querySelector(".txnHistory");
     txnHistory.innerHTML = "";
     // Re-render all transactions in new order
@@ -137,15 +139,56 @@ category.addEventListener("change", () => {
     //get all tasks and save in all txns
     allTxns = JSON.parse(localStorage.getItem("transactions")) || [];
     //filter category
-    console.log("task before category", allTxns)
+    // console.log("task before category", allTxns)
     const filteredTxns = category.value === "all" ? allTxns : allTxns.filter(t => t.category === category.value)
-    console.log("task according to category", filteredTxns)
+    // console.log("task according to category", filteredTxns)
     //clear history
     const txnHistory = document.querySelector(".txnHistory");
     txnHistory.innerHTML = "";
     //render all tasks
     filteredTxns.forEach((t) => renderTxn(t))
-    console.log("tasks rendered")
+    // console.log("tasks rendered")
 })
-
+//create monthly Data
+const monthlyData = {};
+function createReport() {
+    const table = document.querySelector(".summary-body");
+    table.innerHTML = "";
+    // Clear previous monthlyData
+    for (let key in monthlyData) delete monthlyData[key];
+    allTxns.forEach((t) => {
+        const date = new Date(t.txnId);
+        // console.log("date", date)
+        //get input date
+        // const newDate = document.querySelector(".date")
+        // const year = new Date(newDate.value);
+        // const monthYear = `${year.getMonth() + 1}-${year.getFullYear()}`;
+        const monthYear = String(date.getMonth() + 1).padStart(2, "0");
+        console.log("full date", monthYear)
+        // console.log("time created:", monthYear)
+        if (!monthlyData[monthYear]) {
+            monthlyData[monthYear] = { income: 0, expense: 0 };
+        }
+        if (t.type === "income") {
+            // console.log(txnAmt.value)
+            monthlyData[monthYear].income += t.amount;
+        } else {
+            monthlyData[monthYear].expense += t.amount;
+            // console.log("added losses", monthlyData)
+        }
+    })
+    console.log("update data", monthlyData);
+    // table render
+    for (const data in monthlyData) {
+        const monthYear = data;
+        // console.log("year", monthYear)
+        const expense = monthlyData[monthYear].expense;
+        const income = monthlyData[monthYear].income
+        // console.log("income:", income, "expense: ", expense)
+        const net = income - expense
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${monthYear}</td><td>${income}</td><td>${expense}</td><td>${net}</td>`
+        table.append(row);
+    }
+}
 

@@ -8,57 +8,78 @@
   </head>
   <body>
     <div class="main">
-      <div class="main-head">
-        <h1 class="head">Expense Tracker</h1>
-      </div>
-      <!-- balance display -->
-      <div>
-        <p></p>
-        <p class="balanceDisplay">Balance Display</p>
-      </div>
-      <!-- input new txn -->
-      <form>
-        <input
-          type="text"
-          placeholder="name"
-          class="inp"
-          id="txnName"
-        /><br /><br />
-        <input
-          type="number"
-          placeholder="enter amount"
-          class="inp"
-          id="txnAmt"
-        /><br /><br />
-        <select class="category" name="type">
-          <option value="" selected disabled>Category</option>
-          <option value="all">All</option>
-          <option value="grocery">Grocery</option>
-          <option value="vegetable">Vegetables</option>
-          <option value="drink">Drinks</option></select
-        ><br /><br />
-        <div class="buttons">
-          <select name="type" value="type" class="type">
-            <option value="" disabled selected>Select type</option>
-            <option value="income">Income</option>
-            <option value="expense">Expense</option></select
-          ><br /><br />
-          <div class="sort-text">
-            <p>Sort based on Time</p>
-            <select value="sort" class="sort" name="sort">
-              <option>Sort By</option>
-              <option value="timeR">Old to New</option>
-              <option value="time">New to Old</option>
-            </select>
-          </div>
+      <div class="expense-container">
+        <div class="main-head">
+          <h1 class="head">Expense Tracker</h1>
         </div>
-        <br />
-        <button type="submit" name="add" class="addTxn">Add Transaction</button>
-      </form>
-      <!-- transaction history -->
-      <div class="txnHistoryContainer">
-        <h3 class="historyTitle">History</h3>
-        <ul class="txnHistory"></ul>
+        <!-- balance display -->
+        <div>
+          <p></p>
+          <p class="balanceDisplay">Balance Display</p>
+        </div>
+        <!-- input new txn -->
+        <form>
+          <input
+            type="text"
+            placeholder="name"
+            class="inp"
+            id="txnName"
+          /><br /><br />
+          <input
+            type="number"
+            placeholder="enter amount"
+            class="inp"
+            id="txnAmt"
+          /><br /><br />
+          <select class="category" name="type">
+            <option value="" selected disabled>Category</option>
+            <option value="all">All</option>
+            <option value="grocery">Grocery</option>
+            <option value="vegetable">Vegetables</option>
+            <option value="drink">Drinks</option></select
+          ><br /><br />
+          <input type="date" class="date" name="date"/><br /><br />
+          <div class="buttons">
+            <select name="type" value="type" class="type">
+              <option value="" disabled selected>Select type</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option></select
+            ><br /><br />
+            <div class="sort-text">
+              <p>Sort based on Time</p>
+              <select value="sort" class="sort" name="sort">
+                <option>Sort By</option>
+                <option value="timeR">Old to New</option>
+                <option value="time">New to Old</option>
+              </select>
+            </div>
+          </div>
+          <br />
+          <button type="submit" name="add" class="addTxn">
+            Add Transaction
+          </button>
+        </form>
+        <!-- transaction history -->
+        <div class="txnHistoryContainer">
+          <h3 class="historyTitle">History</h3>
+          <ul class="txnHistory"></ul>
+        </div>
+      </div>
+      <div class="tracker">
+        <div class="tracker-head"><h1>Monthly Tracker</h1></div>
+        <div class="table">
+          <table border="border">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Total Income</th>
+                <th>Total Expense</th>
+                <th>Net Balance</th>
+              </tr>
+            </thead>
+            <tbody class="summary-body"></tbody>
+          </table>
+        </div>
       </div>
     </div>
     <script src="./expense.js?v=2"></script>
